@@ -1,19 +1,28 @@
 ---
 name: writing-rules
-description: Defines project-level rules, styles, and context files (e.g., GEMINI.md, .windsurfrules, .cursorrules, .clinerules, .copilotrules, .aider.instructions.md, or .replitrules for editors/services like Cursor, Windsurf, VS Code, GitHub Copilot, Cline, Continue, Roo Code, Aider, Replit, Project IDX, and Gemini). Use when the user wants to set "global preferences," "coding standards," or "project context."
+description: Defines project-level rules, styles, and context files (e.g., .cursorrules, GEMINI.md) for various AI editors and services. Use when the user wants to set "global preferences," "coding standards," or "project context."
 ---
 
 # Writing Rules
 
 ## Goal
 
-To codify persistent project constraints and context into the AI assistant's context file/directory (e.g., `GEMINI.md`, `.windsurfrules`, `.cursorrules`, `.clinerules`, `.copilotrules`, `.aider.instructions.md`, `.replitrules`, `.continuerc`, `.github/copilot-instructions.md`), ensuring the AI assistant adheres to specific standards across all tasks.
+To codify persistent project constraints and context into the AI assistant's context file or directory, ensuring the AI assistant adheres to specific standards across all tasks.
 
 ## Instructions
 
-1.  **Identify Scope**: Determine if the rule applies to the _User_ (Global) or the _Project_ (Local).
-    - _Global_: E.g., `~/.gemini/GEMINI.md`, `~/.cursorrules`, `~/.windsurf/`, or equivalent global settings for Cursor, Windsurf, VS Code, GitHub Copilot, Cline, Continue, Roo Code, Aider, Replit, Project IDX, and Gemini.
-    - _Project_: E.g., `./GEMINI.md`, `./.windsurfrules`, `./.cursorrules`, `./.clinerules`, `./.copilotrules`, `./.aider.instructions.md`, `./.replitrules`, `./.github/copilot-instructions.md`, or `./.cursor/rules/` (Project Root).
+1.  **Identify Scope**: Determine if the rule applies to the _User_ (Global) or the _Project_ (Local). Refer to the configuration mapping below for typical files and directories:
+
+    | AI Editor / Service | Global Configuration | Project-level Configuration |
+    | :--- | :--- | :--- |
+    | **Cursor** | `~/.cursorrules` | `./.cursorrules`, `./.cursor/rules/` |
+    | **Windsurf** | `~/.windsurf/` | `./.windsurfrules` |
+    | **VS Code (GitHub Copilot)** | N/A | `./.github/copilot-instructions.md` |
+    | **VS Code (Cline / Roo Code)** | N/A | `./.clinerules` |
+    | **VS Code (Continue)** | N/A | `./.continuerc` |
+    | **Aider** | `~/.aider.conf.yml` | `./.aider.instructions.md` |
+    | **Replit** | N/A | `./.replitrules` |
+    | **Gemini / Antigravity / IDX** | `~/.gemini/GEMINI.md` | `./GEMINI.md` |
 2.  **Focus on Essentials**: Do not copy entire frameworks. Point to existing documentation files if possible.
 3.  **Structure**:
     - **Project Overview**: What is this repo?
