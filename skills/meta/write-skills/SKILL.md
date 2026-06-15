@@ -1,9 +1,9 @@
 ---
-name: writing-skills
+name: write-skills
 description: Scaffolds and writes SKILL.md files or instruction blocks for new AI assistant capabilities. Use when the user wants to "teach" the AI assistant a new tool, library, or specific coding capability.
 ---
 
-# Writing Skills
+# Write Skills
 
 ## Goal
 
@@ -21,13 +21,14 @@ Proactively ask the user:
 ### 2. Determine Location
 EXPLICITLY ask the user: "Should this skill be **workspace-specific** or **global**?". Determine the file location based on the mapping below:
 
-| Service | Workspace-Specific | Global |
+| Agent | Workspace-Specific | Global |
 | :--- | :--- | :--- |
 | **Cursor** | `./.cursor/rules/` | `~/.cursorrules` |
 | **Windsurf / Cascade** | `./.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
 | **Claude / Claude Code** | `./.claude/skills/` | `~/.claude/skills/` |
 | **VS Code (GitHub Copilot)** | `./.github/copilot-instructions/` | N/A |
-| **Gemini Antigravity** | `./skills/` | `~/.gemini/config/skills/` |
+| **Gemini Antigravity** | `./.gemini/skills/`<br>`./.agents/skills/` | `~/.gemini/skills/`<br>`~/.agents/skills/` |
+| **Codex** | `./.codex/skills/`<br>`./.agents/skills/` | `~/.codex/skills/`<br>`~/.agents/skills/` |
 
 *Note: If the user does not specify, default to Workspace-specific and confirm in the final response.*
 
@@ -45,18 +46,34 @@ your-skill-name/
 ### 4. Write `SKILL.md`
 
 #### YAML Frontmatter
-- **`name`**: kebab-case, gerund form (e.g. `managing-db`), matching the folder name.
-- **`description`**: Format: `[What it does] + [When to use it/Triggers]`. Under 1024 characters.
+- **Compulsory**: Must include a `name` and `description`.
+  - **`name`**: kebab-case, gerund form (e.g. `managing-db`), matching the folder name.
+  - **`description`**: Under 1024 characters. This is the only field the agent uses to decide whether to load the skill.
+- **Relevance**: Give enough information so the agent can match the skill to user requests (capability details, trigger contexts, file types, keywords).
+- **Format**: Must be written in the third person, describing what the skill does and when/why to use it (specific keywords, contexts, file types).
+- **Good Example**:
+
+  ```
+  Extracts text and tables from PDF files, fills forms, and merges documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.
+  ```
+- **Bad Example**:
+
+  ```
+  Helps with documents.
+  ```
 - **Security & Restrictions**:
   - Do NOT use XML angle brackets (`<` or `>`) in the frontmatter.
-  - Do NOT use reserved names containing "claude" or "anthropic".
-- **Optional Fields**: E.g. `license` (MIT), `compatibility`, `allowed-tools` (restrict tool access), or custom `metadata` (author, version, mcp-server).
+  - Do NOT use reserved names.
+- **Optional Fields**: `license` (MIT), `compatibility`, `allowed-tools` (restrict tool access), or custom `metadata` (e.g. author, version, mcp-server).
 
 #### Body Instructions
-- **Quick start**: A minimal working example.
-- **Actionable Steps**: Keep instructions specific, clear, and bulleted. Use code blocks and exact commands.
-- **Troubleshooting**: Document common error messages, causes, and solutions.
-- **Progressive Disclosure**: Keep `SKILL.md` focused. Move detailed documentation exceeding 500 lines to `references/` or `examples/` and link to them.
+- **Quick Start**: A minimal working example or fast command to get started.
+- **Workflows**: Step-by-step, actionable instructions. Define exact commands, inputs, and validation checks for each step.
+- **Constraints**: Explicit boundaries, operational limits, or security restrictions.
+- **Examples**: Clear input prompts and corresponding expected agent actions or outputs.
+- **Troubleshooting**: Common failure states, error messages, causes, and resolution steps.
+- **Progressive Disclosure**: Keep `SKILL.md` focused. Move detailed guides or extensive examples exceeding 500 lines to the `references/` or `examples/` directory and link to them.
+
 
 ---
 
@@ -113,3 +130,13 @@ Run through this list before presenting the skill:
 - [ ] Trigger phrases cover obvious and paraphrased user requests.
 - [ ] Instructions are concrete and actionable with validation steps.
 - [ ] Common errors and troubleshoot steps are documented.
+
+---
+
+## References
+
+- **Cursor Rules:** [Cursor Context Docs](https://docs.cursor.com/context/rules-for-ai)
+- **Windsurf / Cascade Skills:** [Devin Cascade Skills Docs](https://docs.devin.ai/desktop/cascade/skills)
+- **Claude Code Skills:** [Claude Code Skills Docs](https://code.claude.com/docs/en/skills)
+- **Gemini Antigravity / Agent Skills Spec:** [Agent Skills Specification](https://agentskills.io/home)
+- **Codex Skills:** [OpenAI Skills GitHub Repository](https://github.com/openai/skills)
