@@ -19,16 +19,15 @@ Proactively ask the user:
 - Are there any reference materials or style guides to include?
 
 ### 2. Determine Location
-EXPLICITLY ask the user: "Should this skill be **Workspace-specific** or **Global**?" Refer to the mapping below:
+EXPLICITLY ask the user: "Should this skill be **workspace-specific** or **global**?". Determine the file location based on the mapping below:
 
-| AI Editor / Service | Workspace-Specific Skill Location | Global Skill Location |
+| Service | Workspace-Specific | Global |
 | :--- | :--- | :--- |
 | **Cursor** | `./.cursor/rules/` | `~/.cursorrules` |
-| **Windsurf** | `./.windsurfrules` | `~/.windsurf/skills/` |
+| **Windsurf / Cascade** | `./.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
+| **Claude / Claude Code** | `./.claude/skills/` | `~/.claude/skills/` |
 | **VS Code (GitHub Copilot)** | `./.github/copilot-instructions/` | N/A |
-| **VS Code (Cline / Roo Code)** | `./.clinerules` | N/A |
-| **Aider** | `./.aider.instructions.md` | `~/.aider.conf.yml` |
-| **Gemini / Antigravity / IDX** | `./.agent/skills/<skill-folder>/` | `~/.gemini/antigravity/skills/<skill-folder>/` |
+| **Gemini Antigravity** | `./.agent/skills/<skill-folder>/` | `~/.gemini/antigravity/skills/<skill-folder>/` |
 
 *Note: If the user does not specify, default to Workspace-specific and confirm in the final response.*
 

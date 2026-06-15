@@ -16,7 +16,8 @@ To codify persistent project constraints and context into the AI assistant's con
     | AI Editor / Service | Global Configuration | Project-level Configuration |
     | :--- | :--- | :--- |
     | **Cursor** | `~/.cursorrules` | `./.cursorrules`, `./.cursor/rules/` |
-    | **Windsurf** | `~/.windsurf/` | `./.windsurfrules` |
+    | **Windsurf / Cascade** | `~/.codeium/windsurf/skills/` | `./.windsurfrules`, `./.windsurf/skills/` |
+    | **Claude / Claude Code** | `~/.claude/skills/` | `./.claude/skills/` |
     | **VS Code (GitHub Copilot)** | N/A | `./.github/copilot-instructions.md` |
     | **VS Code (Cline / Roo Code)** | N/A | `./.clinerules` |
     | **VS Code (Continue)** | N/A | `./.continuerc` |
