@@ -9,7 +9,7 @@ description: Scaffolds and writes SKILL.md files or instruction blocks for new A
 
 To translate human domain expertise into discoverable, token-efficient skill structures using the progressive disclosure model, enabling AI assistants to use new tools, libraries, or workflows effectively.
 
-## Process
+## Workflows
 
 ### 1. Gather Requirements
 Proactively ask the user:
@@ -47,7 +47,7 @@ your-skill-name/
 
 #### YAML Frontmatter
 - **Compulsory**: Must include a `name` and `description`.
-  - **`name`**: kebab-case, gerund form (e.g. `managing-db`), matching the folder name.
+  - **`name`**: kebab-case, gerund form (e.g. `managing-db`), matching the folder name, written in present tense and not present participle (e.g. `manage-db` not `managing-db`)
   - **`description`**: Under 1024 characters. This is the only field the agent uses to decide whether to load the skill.
 - **Relevance**: Give enough information so the agent can match the skill to user requests (capability details, trigger contexts, file types, keywords).
 - **Format**: Must be written in the third person, describing what the skill does and when/why to use it (specific keywords, contexts, file types).
