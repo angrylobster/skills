@@ -27,7 +27,7 @@ EXPLICITLY ask the user: "Should this skill be **workspace-specific** or **globa
 | **Windsurf / Cascade** | `./.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
 | **Claude / Claude Code** | `./.claude/skills/` | `~/.claude/skills/` |
 | **VS Code (GitHub Copilot)** | `./.github/copilot-instructions/` | N/A |
-| **Gemini Antigravity** | `./.agent/skills/<skill-folder>/` | `~/.gemini/antigravity/skills/<skill-folder>/` |
+| **Gemini Antigravity** | `./skills/` | `~/.gemini/config/skills/` |
 
 *Note: If the user does not specify, default to Workspace-specific and confirm in the final response.*
 
