@@ -1,4 +1,4 @@
-****---
+---
 name: explain-code
 description: Explains codebases, modules, or functions by generating structured, layered explanations and architecture diagrams. Use when the user asks to "explain this code", "walk me through this", "what does this module do", "how does this work", or "onboard me to this codebase".
 ---
